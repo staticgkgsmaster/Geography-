@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geography Online Test - Static GK GS Master</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #f59e0b;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .timer-bar {
+            background: #0f172a;
+            color: #fbbf24;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            position: sticky;
+            top: 68px;
+            z-index: 99;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px 40px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .start-screen h2 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .info-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .info-box strong {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit {
+            background: var(--success);
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #15803d;
+        }
+
+        .btn-telegram {
+            background: #0088cc;
+            margin-top: 12px;
+        }
+
+        .btn-telegram:hover {
+            background: #006699;
+        }
+
+        .q-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .option-label:hover {
+            border-color: var(--secondary);
+            background: #eff6ff;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: var(--secondary);
+        }
+
+        .result-summary {
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff, #eff6ff);
+            border-top: 6px solid var(--primary);
+            border-left: none;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 15px auto;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .score-circle strong {
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+
+        .score-circle span {
+            font-size: 0.8rem;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 18px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        .correct-opt {
+            background-color: #dcfce7 !important;
+            border-color: var(--success) !important;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .wrong-opt {
+            background-color: #fee2e2 !important;
+            border-color: var(--danger) !important;
+            color: #7f1d1d;
+        }
+
+        .explanation-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: #fefce8;
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌍 STATIC GK GS MASTER</h1>
+    <p>UPPCS | RO/ARO | UPSSSC | STET Online Mock Test</p>
+</header>
+
+<div id="timerBar" class="timer-bar hidden">
+    <span>📝 विषय: भूगोल (Geography)</span>
+    <span>⏱️ समय शेष: <span id="timeDisplay">12:00</span></span>
+</div>
+
+<div class="container">
+    <!-- Start Screen -->
+    <div id="startScreen" class="card start-screen">
+        <h2>भूगोल (Geography) — महा-अभ्यास टेस्ट</h2>
+        <p style="color: #475569;">भारत एवं विश्व भूगोल के 25 अति-महत्वपूर्ण एवं कठिन स्तरीय प्रश्न</p>
+        
+        <div class="info-grid">
+            <div class="info-box">
+                <span>कुल प्रश्न</span>
+                <strong>25 प्रश्न</strong>
+            </div>
+            <div class="info-box">
+                <span>कुल समय</span>
+                <strong>12 मिनट</strong>
+            </div>
+            <div class="info-box">
+                <span>अंक योजना</span>
+                <strong>+1 (No Negative)</strong>
+            </div>
+        </div>
+
+        <button class="btn" onclick="startQuiz()">टेस्ट शुरू करें (Start Test) 🚀</button>
+        <br>
+        <a href="https://t.me/staticgkgsmaster" target="_blank" class="btn btn-telegram">📲 Join Telegram Channel</a>
+    </div>
+
+    <!-- Quiz Form -->
+    <div id="quizScreen" class="hidden">
+        <form id="quizForm">
+            <div id="questionsContainer"></div>
+            <button type="button" class="btn btn-submit" onclick="submitQuiz()">टेस्ट सबमिट करें (Submit Test) ✅</button>
+        </form>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="hidden">
+        <div class="card result-summary">
+            <h2 style="color: var(--primary);">📊 आपका परीक्षा परिणाम (Scorecard)</h2>
+            <div class="score-circle">
+                <strong id="finalScore">0/25</strong>
+                <span>कुल अंक</span>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item" style="color: var(--success);">
+                    <strong id="correctCount">0</strong>
+                    <span>सही (Correct)</span>
+                </div>
+                <div class="stat-item" style="color: var(--danger);">
+                    <strong id="wrongCount">0</strong>
+                    <span>गलत (Wrong)</span>
+                </div>
+                <div class="stat-item" style="color: #64748b;">
+                    <strong id="unattemptedCount">0</strong>
+                    <span>छोड़े गए (Skipped)</span>
+                </div>
+            </div>
+            <button class="btn" onclick="location.reload()">🔄 पुनः टेस्ट दें</button>
+            <a href="https://t.me/staticgkgsmaster" target="_blank" class="btn btn-telegram">📲 और टेस्ट के लिए Telegram जुड़ें</a>
+        </div>
+
+        <h3 style="margin: 20px 0 12px; color: var(--primary);">📖 सभी प्रश्नों की विस्तृत व्याख्या (Solutions):</h3>
+        <div id="solutionsContainer"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Static GK GS Master | Telegram: @staticgkgsmaster
+</footer>
+
+<script>
+    const quizData = [
+        {
+            q: "निम्नलिखित में से कौन-सी नदी 'भ्रंश घाटी' (Rift Valley) से होकर प्रवाहित होती है?",
+            options: ["महानदी", "दामोदर", "कावेरी", "सोन"],
+            ans: 1,
+            exp: "भारत में नर्मदा, ताप्ती और दामोदर नदियाँ भ्रंश घाटी (Rift Valley) से होकर बहती हैं। दामोदर छोटानागपुर पठार को दो भागों में बाँटती है।"
+        },
+        {
+            q: "'नंदा देवी' चोटी हिमालय के किस भाग में स्थित है?",
+            options: ["असम हिमालय", "कुमाऊँ हिमालय", "नेपाल हिमालय", "पंजाब हिमालय"],
+            ans: 1,
+            exp: "सतलज और काली नदियों के बीच स्थित 'कुमाऊँ हिमालय' (उत्तराखंड) में नंदा देवी, कामेट और त्रिशूल जैसी प्रमुख चोटियाँ स्थित हैं।"
+        },
+        {
+            q: "पृथ्वी के वायुमंडल की किस परत में 'ओजोन गैस' की सर्वाधिक सांद्रता पाई जाती है?",
+            options: ["क्षोभमंडल (Troposphere)", "समतापमंडल (Stratosphere)", "मध्यमंडल (Mesosphere)", "आयनमंडल (Ionosphere)"],
+            ans: 1,
+            exp: "समतापमंडल के निचले भाग (15 से 35 किमी के बीच) में ओजोन परत स्थित है, जो सूर्य की पराबैंगनी (UV) किरणों को अवशोषित करती है।"
+        },
+        {
+            q: "निम्नलिखित में से कौन-सी एक 'कायांतरित चट्टान' (Metamorphic Rock) का उदाहरण है?",
+            options: ["बेसाल्ट", "बलुआ पत्थर", "संगमरमर", "ग्रेनाइट"],
+            ans: 2,
+            exp: "चूना पत्थर (अवसादी चट्टान) के अत्यधिक ताप और दाब के कारण रूपांतरित होने से 'संगमरमर' (Marble) बनता है।"
+        },
+        {
+            q: "'चिनूक' (Chinook) नामक स्थानीय गर्म पवन किस पर्वत श्रेणी के पूर्वी ढालों पर चलती है?",
+            options: ["आल्प्स पर्वत", "रॉकी पर्वत", "एंडीज पर्वत", "यूराल पर्वत"],
+            ans: 1,
+            exp: "उत्तरी अमेरिका में रॉकी पर्वत के पूर्वी ढालों पर चलने वाली गर्म एवं शुष्क हवा 'चिनूक' को 'हिमभक्षी' (Snow Eater) भी कहा जाता है।"
+        },
+        {
+            q: "भारत का एकमात्र सक्रिय ज्वालामुखी (Active Volcano) 'बैरन द्वीप' कहाँ स्थित है?",
+            options: ["लिटिल अंडमान के दक्षिण में", "पोर्ट ब्लेयर के उत्तर-पूर्व में", "निकोबार द्वीप समूह में", "लक्षद्वीप समूह में"],
+            ans: 1,
+            exp: "बैरन द्वीप अंडमान सागर में पोर्ट ब्लेयर से लगभग 135 किमी उत्तर-पूर्व में स्थित दक्षिण एशिया का एकमात्र सक्रिय ज्वालामुखी है।"
+        },
+        {
+            q: "'लेटेराइट मिट्टी' (Laterite Soil) का निर्माण मुख्य रूप से किस प्रक्रिया द्वारा होता है?",
+            options: ["हिमानी अपरदन", "निक्षालन (Leaching)", "पवन निक्षेपण", "ज्वालामुखी उद्भेदन"],
+            ans: 1,
+            exp: "अधिक वर्षा और उच्च तापमान वाले क्षेत्रों में तीव्र निक्षालन (Leaching) के कारण सिलिका बह जाती है और लोहा व एल्युमिनियम बचता है, जिससे लेटेराइट मिट्टी बनती है।"
+        },
+        {
+            q: "विश्व की सबसे बड़ी प्रवाल भित्ति (Coral Reef) 'ग्रेट बैरियर रीफ' ऑस्ट्रेलिया के किस तट पर स्थित है?",
+            options: ["उत्तर-पूर्वी तट", "दक्षिण-पश्चिमी तट", "उत्तरी तट", "दक्षिणी तट"],
+            ans: 0,
+            exp: "ग्रेट बैरियर रीफ ऑस्ट्रेलिया के क्वींसलैंड प्रांत के उत्तर-पूर्वी तट के समानांतर प्रशांत महासागर में स्थित है।"
+        },
+        {
+            q: "निम्नलिखित में से कौन-सा युग्म (प्रमुख बांध - नदी) सही सुमेलित नहीं है?",
+            options: ["मैटूर बांध - कावेरी नदी", "अलमाटी बांध - कृष्णा नदी", "इडुक्की बांध - पेरियार नदी", "उकाई बांध - नर्मदा नदी"],
+            ans: 3,
+            exp: "उकाई बांध गुजरात में 'ताप्ती नदी' पर स्थित है, न कि नर्मदा नदी पर।"
+        },
+        {
+            q: "सूर्य, पृथ्वी और चंद्रमा के एक सीधी रेखा में होने की स्थिति को क्या कहा जाता है?",
+            options: ["अपसौर (Aphelion)", "सिजिगी (Syzygy)", "उपभू (Perigee)", "विषुव (Equinox)"],
+            ans: 1,
+            exp: "पूर्णिमा और अमावस्या के दिन जब सूर्य, पृथ्वी और चंद्रमा एक सीधी रेखा में होते हैं, तो उसे 'सिजिगी' (युति-वियुति) कहते हैं; इसी समय 'वृहद ज्वार' (Spring Tide) आता है।"
+        },
+        {
+            q: "भारत की सबसे लंबी अंतरराष्ट्रीय स्थलीय सीमा किस देश के साथ लगती है?",
+            options: ["चीन", "पाकिस्तान", "बांग्लादेश", "नेपाल"],
+            ans: 2,
+            exp: "भारत की सबसे लंबी स्थलीय सीमा बांग्लादेश (4,096.7 किमी) के साथ और सबसे छोटी अफगानिस्तान (106 किमी) के साथ लगती है।"
+        },
+        {
+            q: "'सरगासो सागर' (Sargasso Sea) किस महासागर में स्थित एक बिना तट वाला सागर है?",
+            options: ["उत्तरी अटलांटिक महासागर", "दक्षिणी प्रशांत महासागर", "हिंद महासागर", "आर्कटिक महासागर"],
+            ans: 0,
+            exp: "उत्तरी अटलांटिक महासागर में चारों ओर प्रवाहित होने वाली जलधाराओं के मध्य शांत जल क्षेत्र में 'सरगासम' नामक समुद्री घास तैरती है, जिसे सरगासो सागर कहते हैं।"
+        },
+        {
+            q: "निम्नलिखित में से कौन-सी नदी 'मकर रेखा' (Tropic of Capricorn) को दो बार काटती है?",
+            options: ["कांगो नदी", "लिम्पोपो नदी", "नाइजर नदी", "जाम्बेजी नदी"],
+            ans: 1,
+            exp: "अफ्रीका की 'लिम्पोपो नदी' मकर रेखा को दो बार काटती है (जबकि कांगो नदी विषुवत रेखा को और माही नदी कर्क रेखा को दो बार काटती है)।"
+        },
+        {
+            q: "भारत में 'लौटते हुए मानसून' (उत्तर-पूर्वी मानसून) से सर्वाधिक वर्षा किस राज्य में होती है?",
+            options: ["केरल", "तमिलनाडु", "महाराष्ट्र", "असम"],
+            ans: 1,
+            exp: "अक्टूबर-नवंबर में उत्तर-पूर्वी मानसूनी हवाएँ बंगाल की खाड़ी से नमी ग्रहण कर तमिलनाडु के कोरोमंडल तट पर भारी शीतकालीन वर्षा करती हैं।"
+        },
+        {
+            q: "'पृथ्वी का फेफड़ा' (Lungs of the Earth) किसे कहा जाता है?",
+            options: ["साइबेरिया के टैगा वन", "अमेजन वर्षावन", "कांगो बेसिन के वन", "सुंदरबन डेल्टा"],
+            ans: 1,
+            exp: "दक्षिण अमेरिका के अमेजन बेसिन में फैले उष्णकटिबंधीय सदाबहार वर्षावन पृथ्वी की लगभग 20% ऑक्सीजन का उत्पादन करते हैं।"
+        },
+        {
+            q: "निम्नलिखित में से कौन-सा दर्रा 'अरुणाचल प्रदेश' को 'तिब्बत (ल्हासा)' से जोड़ता है?",
+            options: ["नाथूला दर्रा", "बोमडिला दर्रा", "शिपकी ला दर्रा", "नीति दर्रा"],
+            ans: 1,
+            exp: "बोमडिला दर्रा अरुणाचल प्रदेश के उत्तर-पश्चिमी भाग में स्थित है, जो तवांग घाटी से होकर तिब्बत जाने का मार्ग प्रदान करता है।"
+        },
+        {
+            q: "'रिंग ऑफ फायर' (Ring of Fire) का संबंध किस महासागर से है?",
+            options: ["हिंद महासागर", "प्रशांत महासागर", "अटलांटिक महासागर", "दक्षिणी महासागर"],
+            ans: 1,
+            exp: "प्रशांत महासागर के चारों ओर फैली इस पेटी में विवर्तनिक प्लेटों के टकराने के कारण विश्व के लगभग 75% सक्रिय ज्वालामुखी और 90% भूकंप आते हैं।"
+        },
+        {
+            q: "भारत के किस राज्य में 'लोकटक झील' (Loktak Lake) स्थित है, जिस पर विश्व का एकमात्र तैरता हुआ राष्ट्रीय उद्यान है?",
+            options: ["मेघालय", "मणिपुर", "मिजोरम", "त्रिपुरा"],
+            ans: 1,
+            exp: "मणिपुर की लोकटक झील में 'कीबुल लामजाओ' विश्व का एकमात्र तैरता हुआ राष्ट्रीय उद्यान है, जो संगाई हिरण (Dancing Deer) का प्राकृतिक आवास है।"
+        },
+        {
+            q: "'विश्व का सबसे ऊँचा जलप्रपात' (Highest Waterfall) एंजिल जलप्रपात किस देश में स्थित है?",
+            options: ["ब्राजील", "वेनेजुएला", "पेरू", "कनाडा"],
+            ans: 1,
+            exp: "वेनेजुएला में कैरोनी नदी की सहायक 'चुरुन नदी' पर स्थित एंजिल जलप्रपात (ऊँचाई 979 मीटर) विश्व का सबसे ऊँचा जलप्रपात है।"
+        },
+        {
+            q: "निम्नलिखित में से कौन-सी फसल एक 'जायद फसल' (Zaid Crop) है?",
+            options: ["गेहूँ", "कपास", "तरबूज", "सरसों"],
+            ans: 2,
+            exp: "रबी और खरीफ के बीच (मार्च से जून) बोई जाने वाली फसलों को जायद फसल कहते हैं, जैसे- तरबूज, खरबूजा, खीरा, ककड़ी और मूँग।"
+        },
+        {
+            q: "'कालाहारी मरुस्थल' (Kalahari Desert) का विस्तार मुख्य रूप से किस देश में है?",
+            options: ["नामीबिया", "बोत्सवाना", "मिस्र", "केन्या"],
+            ans: 1,
+            exp: "दक्षिणी अफ्रीका में स्थित कालाहारी मरुस्थल का सर्वाधिक विस्तार बोत्सवाना में है; यहाँ 'बुशमैन' जनजाति निवास करती है।"
+        },
+        {
+            q: "भारत का सबसे दक्षिणी बिंदु 'इंदिरा पॉइंट' किस द्वीप पर स्थित है?",
+            options: ["कार निकोबार", "ग्रेट निकोबार", "लिटिल अंडमान", "मिनिकॉय"],
+            ans: 1,
+            exp: "इंदिरा पॉइंट (पूर्व नाम पिगमेलियन पॉइंट) ग्रेट निकोबार द्वीप पर 6°45' उत्तरी अक्षांश पर स्थित है।"
+        },
+        {
+            q: "वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली 'अक्रिय गैस' (Inert Gas) कौन-सी है?",
+            options: ["हीलियम", "आर्गन", "नियॉन", "क्रिप्टॉन"],
+            ans: 1,
+            exp: "वायुमंडल में नाइट्रोजन (78.08%) और ऑक्सीजन (20.95%) के बाद तीसरे स्थान पर अक्रिय गैस 'आर्गन' (0.93%) पाई जाती है।"
+        },
+        {
+            q: "निम्नलिखित में से कौन-सी दो नदियाँ मिलकर 'मेघना' (Meghna) नाम से बंगाल की खाड़ी में गिरती हैं?",
+            options: ["गंगा और ब्रह्मपुत्र", "कृष्णा और गोदावरी", "ब्रह्मपुत्र और तीस्ता", "गंगा और दामोदर"],
+            ans: 0,
+            exp: "बांग्लादेश में गंगा (पद्मा) और ब्रह्मपुत्र (जमुना) के संगम के बाद आगे बढ़ने पर इसमें बराक/मेघना नदी मिलती है और संयुक्त धारा 'मेघना' कहलाती है।"
+        },
+        {
+            q: "'डोलड्रम' (Doldrums) या शांत पेटी का विस्तार भूमध्य रेखा के दोनों ओर कितने अक्षांशों तक पाया जाता है?",
+            options: ["0° से 5° उत्तर और दक्षिण", "10° से 20° उत्तर और दक्षिण", "23.5° से 30° उत्तर और दक्षिण", "40° से 50° उत्तर और दक्षिण"],
+            ans: 0,
+            exp: "विषुवत रेखा के दोनों ओर 5° उत्तर से 5° दक्षिण अक्षांशों के बीच अत्यधिक तापमान के कारण हवा ऊपर उठती है, जिससे क्षैतिज पवनें नहीं चलतीं और इसे 'डोलड्रम' कहते हैं।"
+        }
+    ];
+
+    let timeLeft = 12 * 60; // 12 minutes in seconds
+    let timerInterval;
+
+    function startQuiz() {
+        document.getElementById("startScreen").classList.add("hidden");
+        document.getElementById("quizScreen").classList.remove("hidden");
+        document.getElementById("timerBar").classList.remove("hidden");
+        renderQuestions();
+        startTimer();
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        let html = "";
+        quizData.forEach((item, index) => {
+            html += `<div class="card">
+                <div class="q-title">प्रश्न ${index + 1}. ${item.q}</div>
+                <div class="options">`;
+            item.options.forEach((opt, optIdx) => {
+                html += `<label class="option-label">
+                    <input type="radio" name="q${index}" value="${optIdx}">
+                    <span>${opt}</span>
+                </label>`;
+            });
+            html += `</div></div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById("timeDisplay").textContent = 
+                `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है।");
+                submitQuiz();
+            }
+        }, 1000);
+    }
+
+    function submitQuiz() {
+        clearInterval(timerInterval);
+        document.getElementById("quizScreen").classList.add("hidden");
+        document.getElementById("timerBar").classList.add("hidden");
+        document.getElementById("resultScreen").classList.remove("hidden");
+
+        let score = 0;
+        let correct = 0;
+        let wrong = 0;
+        let skipped = 0;
+        let solutionsHtml = "";
+
+        quizData.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+
+            if (userAns === -1) {
+                skipped++;
+            } else if (userAns === item.ans) {
+                score++;
+                correct++;
+            } else {
+                wrong++;
+            }
+
+            solutionsHtml += `<div class="card">
+                <div class="q-title">प्रश्न ${index + 1}. ${item.q}</div>
+                <div class="options">`;
+
+            item.options.forEach((opt, optIdx) => {
+                let cls = "option-label";
+                let badge = "";
+                if (optIdx === item.ans) {
+                    cls += " correct-opt";
+                    badge = " ✅ (सही उत्तर)";
+                } else if (optIdx === userAns && userAns !== item.ans) {
+                    cls += " wrong-opt";
+                    badge = " ❌ (आपका उत्तर)";
+                }
+                solutionsHtml += `<div class="${cls}">${opt}${badge}</div>`;
+            });
+
+            solutionsHtml += `</div>
+                <div class="explanation-box"><strong>💡 व्याख्या:</strong> ${item.exp}</div>
+            </div>`;
+        });
+
+        document.getElementById("finalScore").textContent = `${score}/${quizData.length}`;
+        document.getElementById("correctCount").textContent = correct;
+        document.getElementById("wrongCount").textContent = wrong;
+        document.getElementById("unattemptedCount").textContent = skipped;
+        document.getElementById("solutionsContainer").innerHTML = solutionsHtml;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
