@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHC भूगोल व विज्ञान मॉक टेस्ट - 25 प्रश्न</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header-title h1 {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        .header-title p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        .timer-box {
+            background: #ff4757;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .info-bar {
+            background: #fff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2a5298;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        .question-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+        .q-meta {
+            font-size: 0.78rem;
+            color: #65676b;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #111;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.98rem;
+        }
+        .option-label:hover {
+            background-color: #f7f9fc;
+            border-color: #2a5298;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #2a5298;
+        }
+        .correct-opt {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724;
+            font-weight: 600;
+        }
+        .wrong-opt {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 15px;
+            padding: 12px 15px;
+            background-color: #eef5ff;
+            border-left: 4px solid #2a5298;
+            border-radius: 5px;
+            font-size: 0.92rem;
+            color: #222;
+        }
+        .btn-container {
+            text-align: center;
+            margin: 30px 0 50px;
+        }
+        .submit-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+            transition: background 0.2s;
+        }
+        .submit-btn:hover {
+            background: #218838;
+        }
+        #result-panel {
+            display: none;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 6px solid #2a5298;
+        }
+        #result-panel h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .score-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        .score-item span {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+        .tg-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-title">
+        <h1>भूगोल व सामान्य विज्ञान टेस्ट (AHC PYQ)</h1>
+        <p>Antim Vaar Series | @staticgkgsmaster</p>
+    </div>
+    <div class="timer-box" id="timer">15:00</div>
+</div>
+
+<div class="container">
+    <div class="info-bar">
+        <span>कुल प्रश्न: 25</span>
+        <span>कुल अंक: 25</span>
+        <span>सही उत्तर: +1 अंक</span>
+        <span style="color: #dc3545;">नेगेटिव मार्किंग: -0.25 (1/4)</span>
+    </div>
+
+    <div id="result-panel">
+        <h2>परीक्षा परिणाम (Scorecard)</h2>
+        <div class="score-grid">
+            <div class="score-item">कुल अंक<span id="final-score" style="color:#1e3c72;">0</span></div>
+            <div class="score-item">सही उत्तर<span id="correct-count" style="color:#28a745;">0</span></div>
+            <div class="score-item">गलत उत्तर<span id="wrong-count" style="color:#dc3545;">0</span></div>
+            <div class="score-item">छोड़े गए<span id="unattempted-count" style="color:#6c757d;">0</span></div>
+        </div>
+        <p style="font-size: 0.9rem; color: #555;">नीचे सभी प्रश्नों के सही उत्तर और विस्तृत व्याख्या देखें।</p>
+        <a href="https://t.me/staticgkgsmaster" target="_blank" class="tg-link">Join Telegram: @staticgkgsmaster</a>
+    </div>
+
+    <form id="quiz-form"></form>
+
+    <div class="btn-container">
+        <button type="button" class="submit-btn" id="submit-btn" onclick="submitQuiz()">टेस्ट सबमिट करें</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            meta: "AHC Group C 2025 | भूगोल व पर्यावरण",
+            q: "1. उत्तराखण्ड, उत्तर प्रदेश, बिहार, पश्चिम बंगाल और सिक्किम की सामान्य सीमाएँ ______ के साथ लगती हैं।",
+            options: ["भूटान", "नेपाल", "म्यांमार", "चीन"],
+            ans: 1,
+            exp: "<b>सही उत्तर: (2) नेपाल</b><br>भारत-नेपाल सीमा (लगभग 1751 किमी) इन पाँचों राज्यों—उत्तराखण्ड, उ.प्र., बिहार, प. बंगाल व सिक्किम से लगती है। भूटान से सिक्किम, प. बंगाल, असम व अरुणाचल लगते हैं।"
+        },
+        {
+            meta: "AHC Steno 2025 | भूगोल व पर्यावरण",
+            q: "2. निम्नलिखित में से किस देश की सीमाएँ भारत से नहीं लगती हैं?",
+            options: ["म्यांमार", "बांग्लादेश", "नेपाल", "ईरान"],
+            ans: 3,
+            exp: "<b>सही उत्तर: (4) ईरान</b><br>ईरान से भारत की सीधी भूमि सीमा नहीं लगती; बीच में पाकिस्तान व अफगानिस्तान पड़ते हैं। भारत की भूमि सीमा 7 पड़ोसी देशों (पाकिस्तान, अफगानिस्तान, चीन, नेपाल, भूटान, बांग्लादेश, म्यांमार) से लगती है।"
+        },
+        {
+            meta: "AHC Steno 2025 | भूगोल व पर्यावरण",
+            q: "3. निम्नलिखित भारतीय राज्यों में से कौन सा राज्य भूटान के साथ अपनी सीमाएँ साझा नहीं करता?",
+            options: ["अरुणाचल प्रदेश", "पश्चिम बंगाल", "सिक्किम", "मेघालय"],
+            ans: 3,
+            exp: "<b>सही उत्तर: (4) मेघालय</b><br>मेघालय की सीमा बांग्लादेश (दक्षिण) और असम (उत्तर-पूर्व) से लगती है, भूटान से नहीं। भूटान से सीमा साझा करने वाले राज्य: सिक्किम, प. बंगाल, असम और अरुणाचल प्रदेश हैं।"
+        },
+        {
+            meta: "AHC Steno 2025 | भूगोल व पर्यावरण",
+            q: "4. भारतवर्ष के राज्यों में से कौन सा राज्य सात बहनों (सेवन सिस्टर्स) का एक भाग नहीं है?",
+            options: ["असम", "पश्चिम बंगाल", "त्रिपुरा", "मेघालय"],
+            ans: 1,
+            exp: "<b>सही उत्तर: (2) पश्चिम बंगाल</b><br>पश्चिम बंगाल पूर्वोत्तर के सात राज्यों (सेवन सिस्टर्स) में नहीं आता। सेवन सिस्टर्स में असम, अरुणाचल प्रदेश, मणिपुर, मेघालय, मिज़ोरम, नागालैंड और त्रिपुरा शामिल हैं।"
+        },
+        {
+            meta: "AHC Steno 2025 | भूगोल व पर्यावरण",
+            q: "5. माही नदी निम्नलिखित में से किसमें गिरती है?",
+            options: ["खम्बात की खाड़ी", "कच्छ का रन (रन ऑफ कच्छ)", "कच्छ की खाड़ी", "मन्नार की खाड़ी"],
+            ans: 0,
+            exp: "<b>सही उत्तर: (1) खम्बात की खाड़ी</b><br>माही नदी मध्य प्रदेश (विंध्य) से निकलकर राजस्थान व गुजरात से बहती हुई खंभात की खाड़ी में गिरती है। कच्छ के रन में लूनी नदी विलीन होती है।"
+        },
+        {
+            meta: "AHC Group C 2022 | भूगोल व पर्यावरण",
+            q: "6. व्यस्ततम समुद्री मार्ग जो 'बिग ट्रंक रूट' नाम से भी जाना जाता है, कहाँ से होकर गुजरता है?",
+            options: ["उत्तरी प्रशांत महासागर", "भूमध्य सागर - हिंद महासागर", "उत्तरी अटलांटिक महासागर", "दक्षिणी अटलांटिक महासागर"],
+            ans: 2,
+            exp: "<b>सही उत्तर: (3) उत्तरी अटलांटिक महासागर</b><br>पूर्वी उत्तरी अमेरिका और पश्चिमी यूरोप के औद्योगिक क्षेत्रों को जोड़ने वाला उत्तरी अटलांटिक समुद्री मार्ग विश्व का सबसे व्यस्त मार्ग है और 'बिग ट्रंक रूट' कहलाता है।"
+        },
+        {
+            meta: "AHC Group D Mains 2023 | भूगोल व पर्यावरण",
+            q: "7. निम्नलिखित में से भारत के किस राज्य का जनसंख्या घनत्व सबसे अधिक है?",
+            options: ["महाराष्ट्र", "पश्चिम बंगाल", "मध्य प्रदेश", "राजस्थान"],
+            ans: 1,
+            exp: "<b>सही उत्तर: (2) पश्चिम बंगाल</b><br>दिए गए विकल्पों में पश्चिम बंगाल का जनसंख्या घनत्व (लगभग 1028 व्यक्ति/वर्ग किमी, 2011 जनगणना) सर्वाधिक है। (नोट: सभी राज्यों में सर्वाधिक घनत्व बिहार 1106 का है)।"
+        },
+        {
+            meta: "AHC Group D Mains 2023 | भूगोल व पर्यावरण",
+            q: "8. निम्नलिखित में से किस स्थान पर विश्व में सबसे अधिक वर्षा होती है?",
+            options: ["गुवाहाटी", "सिल्चर", "मौसिनराम", "चेरापूँजी"],
+            ans: 2,
+            exp: "<b>सही उत्तर: (3) मौसिनराम</b><br>मेघालय की खासी पहाड़ियों में स्थित मौसिनराम औसत वार्षिक वर्षा के मामले में विश्व में प्रथम स्थान पर है। इससे पहले यह रिकॉर्ड चेरापूँजी के नाम था।"
+        },
+        {
+            meta: "AHC Group D Mains 2023 | भूगोल व पर्यावरण",
+            q: "9. खड़ी ढलान पर मृदा अपरदन रोकने की सर्वाधिक उपयुक्त विधि निम्नलिखित में से कौन-सी है?",
+            options: ["स्थानांतरित कृषि (झूम कृषि)", "आश्रय पट्टी (शेल्टर बेल्ट)", "मल्चिंग (घास-पतवार से ढकना)", "सीढ़ीदार कृषि"],
+            ans: 3,
+            exp: "<b>सही उत्तर: (4) सीढ़ीदार कृषि</b><br>पहाड़ी ढलान को सीढ़ीनुमा खेतों में बदलने से पानी के बहाव की गति धीमी हो जाती है, जिससे ऊपरी उपजाऊ मिट्टी का कटाव रुकता है।"
+        },
+        {
+            meta: "AHC Group D 2022 | भूगोल व पर्यावरण",
+            q: "10. निम्नलिखित में से मानव निर्मित संसाधन की पहचान करें:<br>A. मशीनरी &nbsp; B. सड़कें &nbsp; C. उष्णकटिबंधीय वन &nbsp; D. नदी जल &nbsp; E. पुल",
+            options: ["केवल A, B, E", "केवल B, C, D", "केवल A, B, C", "केवल D, A, B"],
+            ans: 0,
+            exp: "<b>सही उत्तर: (1) केवल A, B, E</b><br>मशीनरी (A), सड़कें (B) और पुल (E) मानव द्वारा निर्मित संसाधन हैं, जबकि उष्णकटिबंधीय वन (C) और नदी जल (D) प्राकृतिक संसाधन हैं।"
+        },
+        {
+            meta: "AHC Group C 2025 | भूगोल व पर्यावरण",
+            q: "11. गांधी सागर वन्यजीव अभ्यारण्य भारत के किस राज्य में स्थित है?",
+            options: ["उत्तर प्रदेश", "महाराष्ट्र", "कर्नाटक", "मध्य प्रदेश"],
+            ans: 3,
+            exp: "<b>सही उत्तर: (4) मध्य प्रदेश</b><br>गांधी सागर अभयारण्य मध्य प्रदेश के मंदसौर-नीमच जिले में चंबल नदी पर गांधी सागर बाँध क्षेत्र में स्थित है।"
+        },
+        {
+            meta: "AHC Group C 2025 | भूगोल व पर्यावरण",
+            q: "12. क्षेत्र अथवा प्राकृतिक वातावरण जिसमें कोई जीव या जनसंख्या सामान्यतः निवास करती है, ______ के रूप में जाना जाता है।",
+            options: ["प्राकृतिक आवास", "झोंपड़ी", "वन", "वायुमंडल"],
+            ans: 0,
+            exp: "<b>सही उत्तर: (1) प्राकृतिक आवास</b><br>प्राकृतिक आवास (Habitat) किसी जीव या जनसंख्या का सामान्य निवास-स्थान होता है, जबकि 'निचे' (Niche) जीव की पारिस्थितिक भूमिका को दर्शाता है।"
+        },
+        {
+            meta: "AHC Group C 2022 | भूगोल व पर्यावरण",
+            q: "13. इकोलॉजी (पारिस्थितिकी) अध्ययन होता है -",
+            options: [
+                "उस विधि का जिसमें जीव अपने परिवेश के साथ अंतःक्रिया करते हैं",
+                "पर्यावरणीय विचलन का",
+                "उन विधियों का जिनमें जीव एक दूसरे के साथ और अपने निर्जीव परिवेश के साथ अंतःक्रिया करते हैं",
+                "उस विधि का जिसमें जीव एक दूसरे के साथ अंतःक्रिया करते हैं"
+            ],
+            ans: 2,
+            exp: "<b>सही उत्तर: (3)</b><br>इकोलॉजी (अर्नेस्ट हैकेल द्वारा दिया गया शब्द) जीवों के आपस में (जैविक) तथा अपने निर्जीव (अजैविक) पर्यावरण के साथ संबंधों का अध्ययन है।"
+        },
+        {
+            meta: "AHC Steno 2025 | सामान्य विज्ञान",
+            q: "14. विद्युत धारा (करंट) का पता लगाने के लिए ______ उपकरण प्रयोग में लाया जाता है।",
+            options: ["अल्टीमीटर", "फैथोमीटर", "गैल्वेनोमीटर", "ट्यूब टेस्टर"],
+            ans: 2,
+            exp: "<b>सही उत्तर: (3) गैल्वेनोमीटर</b><br>गैल्वेनोमीटर परिपथ में अल्प विद्युत धारा की उपस्थिति और दिशा बताता है। अल्टीमीटर से ऊँचाई और फैथोमीटर से समुद्र की गहराई मापी जाती है।"
+        },
+        {
+            meta: "AHC Steno 2025 | सामान्य विज्ञान",
+            q: "15. जी.एन. रामचन्द्रन द्वारा निम्नलिखित में से कौन सी खोज की गई थी?",
+            options: ["गोल्जी बॉडीज़", "फ्लुइड मोजाइक मॉडल ऑफ सेल मेम्ब्रेन", "ट्रिपल हेलिकल स्ट्रक्चर ऑफ कॉलेजन", "प्लाज़मा मेम्ब्रेन"],
+            ans: 2,
+            exp: "<b>सही उत्तर: (3) ट्रिपल हेलिकल स्ट्रक्चर ऑफ कॉलेजन</b><br>जी.एन. रामचंद्रन ने 1954 में कॉलेजन की ट्रिपल हेलिक्स संरचना की खोज की थी (रामचंद्रन प्लॉट भी उन्हीं से संबंधित है)।"
+        },
+        {
+            meta: "AHC Steno 2025 | सामान्य विज्ञान",
+            q: "16. किसी तत्व की रासायनिक विशेषता (गुणधर्म) सुनिश्चित करने के लिए निम्नलिखित में से कौन उत्तरदायी है?",
+            options: ["न्यूट्रॉन्स", "न्यूक्लियस", "प्रोटॉन्स", "इलेक्ट्रॉन्स"],
+            ans: 3,
+            exp: "<b>सही उत्तर: (4) इलेक्ट्रॉन्स</b><br>किसी तत्व के रासायनिक गुण उसकी बाह्यतम कक्षा के संयोजी इलेक्ट्रॉनों की संख्या और व्यवस्था पर निर्भर करते हैं, जबकि प्रोटॉन की संख्या तत्व की पहचान तय करती है।"
+        },
+        {
+            meta: "AHC Steno 2025 | सामान्य विज्ञान",
+            q: "17. हीमोग्लोबिन में मौजूद धातु ______ है।",
+            options: ["कैल्शियम", "लौह (आयरन)", "एल्युमिनियम", "ताँबा (कॉपर)"],
+            ans: 1,
+            exp: "<b>सही उत्तर: (2) लौह (आयरन)</b><br>हीमोग्लोबिन में आयरन (Fe) पाया जाता है जो ऑक्सीजन के परिवहन में सहायक है। क्लोरोफिल में मैग्नीशियम और विटामिन B12 में कोबाल्ट होता है।"
+        },
+        {
+            meta: "AHC Group C 2025 | सामान्य विज्ञान",
+            q: "18. कौन सा ग्रह अन्य ग्रहों से भिन्न दिशा में घूमता है?",
+            options: ["यूरेनस", "मंगल", "पृथ्वी", "बृहस्पति"],
+            ans: 0,
+            exp: "<b>सही उत्तर: (1) यूरेनस</b><br>शुक्र और यूरेनस (अरुण) अन्य ग्रहों (पश्चिम से पूर्व) के विपरीत पूर्व से पश्चिम दिशा में घूर्णन करते हैं। यूरेनस का अक्ष लगभग 98° झुका हुआ है।"
+        },
+        {
+            meta: "AHC Group C 2025 | सामान्य विज्ञान",
+            q: "19. सौर मंडल के किस ग्रह को 'लाल ग्रह' के रूप में जाना जाता है?",
+            options: ["शनि", "मंगल", "बुध", "बृहस्पति"],
+            ans: 1,
+            exp: "<b>सही उत्तर: (2) मंगल</b><br>मंगल ग्रह की मिट्टी में आयरन ऑक्साइड (जंग) की अधिकता के कारण यह लाल रंग का दिखाई देता है, इसलिए इसे 'लाल ग्रह' कहा जाता है।"
+        },
+        {
+            meta: "AHC Group C 2019 | सामान्य विज्ञान",
+            q: "20. निम्नलिखित में से कौन-सा रोग विषाणु (वायरस) के कारण नहीं होता है?",
+            options: ["इन्फ्लुएंज़ा", "एथलीट फुट", "हेपेटाइटिस", "इनमें से कोई नहीं"],
+            ans: 1,
+            exp: "<b>सही उत्तर: (2) एथलीट फुट</b><br>एथलीट फुट कवक (फंगस) के कारण होने वाला रोग है, जबकि इन्फ्लुएंज़ा और हेपेटाइटिस वायरस जनित रोग हैं।"
+        },
+        {
+            meta: "AHC Group C 2019 | सामान्य विज्ञान",
+            q: "21. ______ की कमी से रिकेट्स होता है।",
+            options: ["विटामिन A", "प्रोटीन", "विटामिन D", "विटामिन B"],
+            ans: 2,
+            exp: "<b>सही उत्तर: (3) विटामिन D</b><br>विटामिन D की कमी से बच्चों में रिकेट्स (हड्डियाँ कमजोर व टेढ़ी होना) और वयस्कों में ऑस्टियोमलेशिया रोग होता है।"
+        },
+        {
+            meta: "AHC Group C 2022 | सामान्य विज्ञान",
+            q: "22. सुपरसोनिक हवाई जहाज शॉक वेव्स सृजित करते हैं, ये क्या कहलाते हैं?",
+            options: ["सोनिक बूम", "ट्रांजिशन वेव्स", "अल्ट्रासाउंड", "ट्रांसवर्स वेव्स"],
+            ans: 0,
+            exp: "<b>सही उत्तर: (1) सोनिक बूम</b><br>जब कोई विमान ध्वनि की चाल (मैक संख्या > 1) से तेज गति से उड़ता है, तो उत्पन्न होने वाली आघात तरंगों (शॉक वेव्स) की तेज ध्वनि 'सोनिक बूम' कहलाती है।"
+        },
+        {
+            meta: "AHC Group D Mains 2023 | सामान्य विज्ञान",
+            q: "23. आँख का कौन-सा भाग मानव नेत्र में प्रविष्ट होने वाले प्रकाश की मात्रा का विनियमन और नियंत्रण करता है?",
+            options: ["दृष्टिपटल (रेटिना)", "स्वच्छमंडल (कॉर्निया)", "परितारिका (आइरिस)", "पुतली (प्यूपिल)"],
+            ans: 2,
+            exp: "<b>सही उत्तर: (3) परितारिका (आइरिस)</b><br>परितारिका (आइरिस) की मांसपेशियाँ पुतली (प्यूपिल) के आकार को घटा-बढ़ाकर आँख में प्रवेश करने वाले प्रकाश की मात्रा को नियंत्रित करती हैं।"
+        },
+        {
+            meta: "AHC Group D Mains 2023 | सामान्य विज्ञान",
+            q: "24. निम्नलिखित में से कौन-सा/से रासायनिक परिवर्तन की श्रेणी में आता है?<br>A. पादप की वृद्धि &nbsp; B. लोहे में जंग लगना &nbsp; C. लौह चूर्ण और बालू का मिश्रण &nbsp; D. जल का हिमांकन &nbsp; E. उपर्युक्त में से कोई नहीं",
+            options: ["केवल E", "केवल B", "केवल C", "केवल B और C"],
+            ans: 1,
+            exp: "<b>सही उत्तर: (2) केवल B</b><br>लोहे में जंग लगना एक रासायनिक परिवर्तन है जिसमें नया पदार्थ (आयरन ऑक्साइड) बनता है। जल का हिमांकन और मिश्रण भौतिक परिवर्तन हैं।"
+        },
+        {
+            meta: "AHC Group D 2022 | सामान्य विज्ञान",
+            q: "25. कौन सा कथन 'बल' के अनुप्रयोग की व्याख्या करता है?<br>A. बल किसी वस्तु के आकार में परिवर्तन ला सकता है<br>B. बल के कारण वस्तु में संचलन हो सकता है<br>C. बल वस्तु की गति की दिशा में परिवर्तन नहीं कर सकता<br>D. बल वस्तु की चाल में परिवर्तन ला सकता है<br>E. बल धकेलना अथवा खींचना हो सकता है",
+            options: ["केवल B, A, E, C", "केवल A, B, C, D", "केवल B, C, D, E", "केवल A, B, D, E"],
+            ans: 3,
+            exp: "<b>सही उत्तर: (4) केवल A, B, D, E</b><br>बल वस्तु की गति की दिशा बदल सकता है, इसलिए कथन C असत्य है। शेष सभी कथन (A, B, D, E) बल के सही प्रभाव हैं।"
+        }
+    ];
+
+    const form = document.getElementById('quiz-form');
+
+    questions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${index}`;
+
+        let optionsHTML = '';
+        item.options.forEach((opt, optIdx) => {
+            optionsHTML += `
+                <label class="option-label" id="opt-label-${index}-${optIdx}">
+                    <input type="radio" name="q${index}" value="${optIdx}">
+                    <span>(${optIdx + 1}) ${opt}</span>
+                </label>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="q-meta">${item.meta}</div>
+            <div class="q-text">${item.q}</div>
+            <div class="options-list">${optionsHTML}</div>
+            <div class="explanation-box" id="exp-${index}">${item.exp}</div>
+        `;
+        form.appendChild(card);
+    });
+
+    // 15 मिनट का काउंटडाउन टाइमर
+    let timeLeft = 15 * 60;
+    let isSubmitted = false;
+    const timerDisplay = document.getElementById('timer');
+
+    const timerInterval = setInterval(() => {
+        if (isSubmitted) {
+            clearInterval(timerInterval);
+            return;
+        }
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        timerDisplay.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert("समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है।");
+            submitQuiz();
+        }
+        timeLeft--;
+    }, 1000);
+
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+        clearInterval(timerInterval);
+
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const correctLabel = document.getElementById(`opt-label-${index}-${item.ans}`);
+            correctLabel.classList.add('correct-opt');
+
+            // सभी रेडियो बटन डिसेबल करें
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(inp => inp.disabled = true);
+
+            if (!selected) {
+                unattempted++;
+            } else {
+                const userAns = parseInt(selected.value);
+                if (userAns === item.ans) {
+                    correct++;
+                } else {
+                    wrong++;
+                    document.getElementById(`opt-label-${index}-${userAns}`).classList.add('wrong-opt');
+                }
+            }
+
+            // व्याख्या दिखाएं
+            document.getElementById(`exp-${index}`).style.display = 'block';
+        });
+
+        // 1/4 (0.25) नेगेटिव मार्किंग गणना
+        const totalScore = (correct * 1) - (wrong * 0.25);
+
+        document.getElementById('final-score').textContent = `${totalScore.toFixed(2)} / 25`;
+        document.getElementById('correct-count').textContent = correct;
+        document.getElementById('wrong-count').textContent = wrong;
+        document.getElementById('unattempted-count').textContent = unattempted;
+
+        document.getElementById('result-panel').style.display = 'block';
+        document.getElementById('submit-btn').style.display = 'none';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
