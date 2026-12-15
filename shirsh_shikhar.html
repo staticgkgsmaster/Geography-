@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>भारतीय राज्यों एवं केंद्र शासित प्रदेशों के शीर्ष शिखर - Mock Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 15px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .brand-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e2e8f0;
+            padding: 12px 20px;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .timer {
+            color: #dc2626;
+            font-size: 1.1rem;
+            background: #fee2e2;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+        .quiz-body {
+            padding: 20px;
+        }
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-label:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #2563eb;
+        }
+        .explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            color: #166534;
+        }
+        .explanation.wrong-exp {
+            background: #fef2f2;
+            border-left-color: #dc2626;
+            color: #991b1b;
+        }
+        .correct-opt {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            font-weight: bold;
+        }
+        .wrong-opt {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background: #15803d;
+        }
+        .result-box {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .result-box h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .score-item {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 1px solid #bfdbfe;
+        }
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>भारतीय राज्यों/केंद्र शासित प्रदेशों के शीर्ष शिखर</h1>
+        <p>कुल प्रश्न: 30 | कुल अंक: 30 | नेगेटिव मार्किंग: 1/4 (0.25)</p>
+        <div class="brand-tag">@staticgkgsmaster</div>
+    </div>
+
+    <div class="status-bar">
+        <span>प्रयास: <span id="attempted-count">0</span>/30</span>
+        <span class="timer">⏱️ <span id="time-display">15:00</span></span>
+    </div>
+
+    <div class="quiz-body">
+        <div class="result-box" id="result-box">
+            <h2>📊 परीक्षा परिणाम (Result)</h2>
+            <div class="score-grid">
+                <div class="score-item" style="color: #1e3a8a;">कुल अंक: <span id="final-score">0</span> / 30</div>
+                <div class="score-item" style="color: #16a34a;">सही उत्तर: <span id="correct-count">0</span></div>
+                <div class="score-item" style="color: #dc2626;">गलत उत्तर: <span id="wrong-count">0</span></div>
+                <div class="score-item" style="color: #64748b;">छोड़े गए: <span id="unattempted-count">0</span></div>
+            </div>
+        </div>
+
+        <form id="quiz-form"></form>
+        <button type="button" class="submit-btn" id="submit-btn" onclick="submitQuiz()">टेस्ट सबमिट करें (Submit Test)</button>
+    </div>
+
+    <div class="footer">
+        Join Telegram for More Tests & PDFs: <a href="https://t.me/staticgkgsmaster" target="_blank">t.me/staticgkgsmaster</a>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. सिक्किम राज्य का सर्वोच्च शिखर कौन-सा है?", opts: ["नन्दा देवी", "कंचनजंघा", "कांगतो", "माउंट सारामती"], ans: 1, exp: "सिक्किम का सर्वोच्च शिखर कंचनजंघा है, जिसकी ऊँचाई 8586 मी. है।" },
+        { q: "2. उत्तराखण्ड की सबसे ऊँची चोटी 'नन्दा देवी' की ऊँचाई कितनी है?", opts: ["8586 मी.", "7817 मी.", "7060 मी.", "6813 मी."], ans: 1, exp: "उत्तराखण्ड का शीर्ष शिखर नन्दा देवी (7817 मी.) है।" },
+        { q: "3. अरुणाचल प्रदेश का शीर्ष शिखर निम्नलिखित में से कौन-सा है?", opts: ["कांगतो", "रियो पुर्गिल", "झिंगतुबुम", "फावंगपुई"], ans: 0, exp: "अरुणाचल प्रदेश का सर्वोच्च शिखर कांगतो (7060 मी.) है।" },
+        { q: "4. हिमाचल प्रदेश के सबसे ऊँचे शिखर का नाम क्या है?", opts: ["नून शिखर", "सिलाई धार", "रियो पुर्गिल", "करोह चोटी"], ans: 2, exp: "हिमाचल प्रदेश का शीर्ष शिखर रियो पुर्गिल है, जिसकी ऊँचाई 6813 मी. है।" },
+        { q: "5. नागालैण्ड राज्य की सबसे ऊँची चोटी कौन-सी है?", opts: ["माउंट इसो", "माउंट सारामती", "बेटलिंगछिप", "शिलॉन्ग शिखर"], ans: 1, exp: "नागालैण्ड का शीर्ष शिखर माउंट सारामती (3841 मी.) है।" },
+        { q: "6. पश्चिम बंगाल का सर्वोच्च शिखर 'संदक्फू' कितनी ऊँचाई पर स्थित है?", opts: ["3841 मी.", "3636 मी.", "2994 मी.", "1382 मी."], ans: 1, exp: "पश्चिम बंगाल का शीर्ष शिखर संदक्फू (3636 मी.) है।" },
+        { q: "7. मेघालय राज्य का शीर्ष शिखर कौन-सा है?", opts: ["शिलॉन्ग शिखर", "झिंगतुबुम", "फावंगपुई", "माउंट सारामती"], ans: 0, exp: "मेघालय का सर्वोच्च शिखर शिलॉन्ग शिखर (1965 मी.) है।" },
+        { q: "8. 'झिंगतुबुम' (1960 मी.) किस राज्य का सर्वोच्च शिखर है?", opts: ["मिजोरम", "त्रिपुरा", "असम", "मणिपुर"], ans: 2, exp: "झिंगतुबुम (1960 मी.) असम राज्य का शीर्ष शिखर है।" },
+        { q: "9. कर्नाटक राज्य का शीर्ष शिखर निम्नलिखित में से कौन-सा है?", opts: ["अनाईमुडी", "डोडाबेट्टा", "मुल्लयनगिरि", "अरमा कोंडा"], ans: 2, exp: "कर्नाटक का सर्वोच्च शिखर मुल्लयनगिरि (1925 मी.) है।" },
+        { q: "10. राजस्थान के सर्वोच्च शिखर 'गुरु शिखर' की ऊँचाई कितनी है?", opts: ["1722 मी.", "1690 मी.", "1672 मी.", "1646 मी."], ans: 0, exp: "राजस्थान का शीर्ष शिखर गुरु शिखर (1722 मी.) है।" },
+        { q: "11. आन्ध्र प्रदेश राज्य का सबसे ऊँचा शिखर कौन-सा है?", opts: ["देवमाली", "अरमा कोंडा", "डोली गुट्टा", "कलसुबाई"], ans: 1, exp: "आन्ध्र प्रदेश का शीर्ष शिखर अरमा कोंडा (1690 मी.) है।" },
+        { q: "12. ओडिशा राज्य का शीर्ष शिखर निम्नलिखित में से कौन-सा है?", opts: ["गौरलता", "पारसनाथ", "देवमाली", "अरमा कोंडा"], ans: 2, exp: "ओडिशा का सर्वोच्च शिखर देवमाली (1672 मी.) है।" },
+        { q: "13. मणिपुर राज्य का सर्वोच्च शिखर कौन-सा है?", opts: ["माउंट इसो", "माउंट सारामती", "फावंगपुई", "बेटलिंगछिप"], ans: 0, exp: "मणिपुर का शीर्ष शिखर माउंट इसो (2994 मी.) है।" },
+        { q: "14. केरल के सर्वोच्च शिखर 'अनाईमुडी' की ऊँचाई कितनी है?", opts: ["2637 मी.", "2695 मी.", "2994 मी.", "2165 मी."], ans: 1, exp: "केरल का शीर्ष शिखर अनाईमुडी (2695 मी.) है।" },
+        { q: "15. तमिलनाडु राज्य का सबसे ऊँचा शिखर कौन-सा है?", opts: ["अनाईमुडी", "मुल्लयनगिरि", "डोडाबेट्टा", "अरमा कोंडा"], ans: 2, exp: "तमिलनाडु का सर्वोच्च शिखर डोडाबेट्टा (2637 मी.) है।" },
+        { q: "16. 'फावंगपुई' (2165 मी.) किस राज्य का शीर्ष शिखर है?", opts: ["मणिपुर", "मिजोरम", "त्रिपुरा", "मेघालय"], ans: 1, exp: "फावंगपुई (2165 मी.) मिजोरम राज्य का सर्वोच्च शिखर है।" },
+        { q: "17. छत्तीसगढ़ राज्य का सर्वोच्च शिखर कौन-सा है?", opts: ["धूपगढ़", "गौरलता", "पारसनाथ", "देवमाली"], ans: 1, exp: "छत्तीसगढ़ का शीर्ष शिखर गौरलता (1276 मी.) है।" },
+        { q: "18. गुजरात राज्य का सबसे ऊँचा पर्वत शिखर कौन-सा है?", opts: ["गुरु शिखर", "कलसुबाई", "गिरनार पर्वत", "सोंसोगोर"], ans: 2, exp: "गुजरात का शीर्ष शिखर गिरनार पर्वत (1145 मी.) है।" },
+        { q: "19. गोवा राज्य का सर्वोच्च शिखर निम्नलिखित में से कौन-सा है?", opts: ["सोंसोगोर", "कलसुबाई", "मुल्लयनगिरि", "गिरनार पर्वत"], ans: 0, exp: "गोवा का शीर्ष शिखर सोंसोगोर (1022 मी.) है।" },
+        { q: "20. पंजाब राज्य के शीर्ष शिखर का नाम क्या है?", opts: ["करोह चोटी", "सिलाई धार", "अमसोट शिखर", "नून शिखर"], ans: 1, exp: "पंजाब का सर्वोच्च शिखर सिलाई धार (1000 मी.) है।" },
+        { q: "21. 'डोली गुट्टा' (965 मी.) किस राज्य का सर्वोच्च शिखर है?", opts: ["आन्ध्र प्रदेश", "तेलंगाना", "कर्नाटक", "ओडिशा"], ans: 1, exp: "डोली गुट्टा (965 मी.) तेलंगाना राज्य का शीर्ष शिखर है।" },
+        { q: "22. उत्तर प्रदेश का सर्वोच्च शिखर 'अमसोट शिखर' कितनी ऊँचाई पर है?", opts: ["880 मी.", "930 मी.", "957 मी.", "1000 मी."], ans: 2, exp: "उत्तर प्रदेश का शीर्ष शिखर अमसोट शिखर (957 मी.) है।" },
+        { q: "23. महाराष्ट्र राज्य का सबसे ऊँचा शिखर कौन-सा है?", opts: ["कलसुबाई", "धूपगढ़", "गिरनार पर्वत", "सोंसोगोर"], ans: 0, exp: "महाराष्ट्र का सर्वोच्च शिखर कलसुबाई (1646 मी.) है।" },
+        { q: "24. हरियाणा राज्य के सर्वोच्च शिखर का नाम क्या है?", opts: ["सिलाई धार", "करोह चोटी", "गुरु शिखर", "अमसोट शिखर"], ans: 1, exp: "हरियाणा का शीर्ष शिखर करोह चोटी (1499 मी.) है।" },
+        { q: "25. झारखण्ड राज्य का शीर्ष शिखर 'पारसनाथ' की ऊँचाई कितनी है?", opts: ["1352 मी.", "1382 मी.", "1276 मी.", "880 मी."], ans: 1, exp: "झारखण्ड का सर्वोच्च शिखर पारसनाथ (1382 मी.) है।" },
+        { q: "26. मध्य प्रदेश का सर्वोच्च शिखर निम्नलिखित में से कौन-सा है?", opts: ["गौरलता", "धूपगढ़", "पारसनाथ", "कलसुबाई"], ans: 1, exp: "मध्य प्रदेश का शीर्ष शिखर धूपगढ़ (1352 मी.) है।" },
+        { q: "27. त्रिपुरा राज्य की सबसे ऊँची चोटी कौन-सी है?", opts: ["बेटलिंगछिप", "फावंगपुई", "झिंगतुबुम", "माउंट इसो"], ans: 0, exp: "त्रिपुरा का सर्वोच्च शिखर बेटलिंगछिप (930 मी.) है।" },
+        { q: "28. बिहार राज्य का सर्वोच्च शिखर कौन-सा है?", opts: ["पारसनाथ", "अमसोट शिखर", "सोमेश्वर फोर्ट", "संदक्फू"], ans: 2, exp: "बिहार का शीर्ष शिखर सोमेश्वर फोर्ट (880 मी.) है।" },
+        { q: "29. लद्दाख केंद्र शासित प्रदेश का सर्वोच्च शिखर 'गॉडविन-ऑस्टिन / K2' की ऊँचाई कितनी है?", opts: ["8586 मी.", "8611 मी.", "7817 मी.", "7135 मी."], ans: 1, exp: "लद्दाख का शीर्ष शिखर गॉडविन-ऑस्टिन / K2 (8611 मी.) है।" },
+        { q: "30. जम्मू-कश्मीर और अंडमान-निकोबार के शीर्ष शिखर क्रमशः कौन-से हैं?", opts: ["नून शिखर और सैडल शिखर", "रियो पुर्गिल और सैडल शिखर", "नून शिखर और कांगतो", "K2 और सैडल शिखर"], ans: 0, exp: "जम्मू-कश्मीर का शीर्ष शिखर नून शिखर (7135 मी.) तथा अंडमान और निकोबार का शीर्ष शिखर सैडल शिखर (732 मी.) है।" }
+    ];
+
+    const quizForm = document.getElementById('quiz-form');
+
+    questions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${index}`;
+
+        let optionsHTML = '';
+        item.opts.forEach((opt, optIdx) => {
+            optionsHTML += `
+                <label class="option-label" id="label-${index}-${optIdx}">
+                    <input type="radio" name="q${index}" value="${optIdx}" onchange="updateAttempted()">
+                    <span>${opt}</span>
+                </label>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="question-text">${item.q}</div>
+            <div class="options">${optionsHTML}</div>
+            <div class="explanation" id="exp-${index}">
+                <strong>व्याख्या:</strong> ${item.exp}
+            </div>
+        `;
+        quizForm.appendChild(card);
+    });
+
+    function updateAttempted() {
+        let count = 0;
+        questions.forEach((_, idx) => {
+            if (document.querySelector(`input[name="q${idx}"]:checked`)) {
+                count++;
+            }
+        });
+        document.getElementById('attempted-count').innerText = count;
+    }
+
+    let timeLeft = 15 * 60;
+    const timerInterval = setInterval(() => {
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            submitQuiz();
+            return;
+        }
+        timeLeft--;
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        document.getElementById('time-display').innerText =
+            `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }, 1000);
+
+    let isSubmitted = false;
+
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+        clearInterval(timerInterval);
+
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+
+        questions.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const expBox = document.getElementById(`exp-${idx}`);
+            const allInputs = document.querySelectorAll(`input[name="q${idx}"]`);
+
+            allInputs.forEach(inp => inp.disabled = true);
+            expBox.style.display = 'block';
+
+            const correctLabel = document.getElementById(`label-${idx}-${item.ans}`);
+            correctLabel.classList.add('correct-opt');
+
+            if (!selected) {
+                unattempted++;
+                expBox.classList.add('wrong-exp');
+            } else {
+                const userAns = parseInt(selected.value);
+                if (userAns === item.ans) {
+                    correct++;
+                } else {
+                    wrong++;
+                    const wrongLabel = document.getElementById(`label-${idx}-${userAns}`);
+                    wrongLabel.classList.add('wrong-opt');
+                    expBox.classList.add('wrong-exp');
+                }
+            }
+        });
+
+        const finalScore = (correct * 1) - (wrong * 0.25);
+
+        document.getElementById('final-score').innerText = finalScore.toFixed(2);
+        document.getElementById('correct-count').innerText = correct;
+        document.getElementById('wrong-count').innerText = wrong;
+        document.getElementById('unattempted-count').innerText = unattempted;
+
+        const resBox = document.getElementById('result-box');
+        resBox.style.display = 'block';
+        document.getElementById('submit-btn').style.display = 'none';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
